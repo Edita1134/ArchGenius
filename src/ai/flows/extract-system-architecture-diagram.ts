@@ -51,9 +51,8 @@ const prompt = ai.definePrompt({
   Example of a valid diagram:
   graph TD
       A[Users] --> B(Load Balancer)
-      B --> C[Web Server 1]
-      B --> D[Web Server 2]
-      C --> G(Database)
+      B --> C[Web Server]
+      C --> D(Database)
   `,
 });
 

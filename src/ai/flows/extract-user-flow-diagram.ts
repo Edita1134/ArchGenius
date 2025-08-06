@@ -47,10 +47,10 @@ const prompt = ai.definePrompt({
 
   Example of a valid diagram:
   graph TD
-      A[Start] --> B(Visit Homepage)
-      B --> C{User Logged In?}
-      C -- Yes --> D[Dashboard]
-      C -- No --> E[Login Page]
+      A[Start] --> B(Homepage)
+      B --> C{Logged In?}
+      C --> D[Dashboard]
+      C --> E[Login]
   `,
 });
 

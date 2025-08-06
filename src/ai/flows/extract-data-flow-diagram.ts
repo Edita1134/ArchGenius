@@ -36,8 +36,8 @@ Do not include any other text, comments, or markdown formatting.
 
 Example of a valid diagram:
 graph TD
-    A[User] --> B(WebApp)
-    B --> C{API Server}
+    A[User] --> B(Application)
+    B --> C{API}
     C --> D[Database]
 `,
 });
