@@ -33,7 +33,8 @@ const prompt = ai.definePrompt({
 
 You will analyze the code in the provided GitHub repository and extract the data flow.
 
-Generate a diagram representing the flow of data through the system, including data sources, transformations, and destinations. The diagram must be in raw Mermaid.js format, starting with "graph TD" and without any markdown formatting.
+Generate a diagram representing the flow of data through the system, including data sources, transformations, and destinations. The diagram must be in raw Mermaid.js format, starting with "graph TD".
+Do not include any other text or formatting, only the diagram code itself.
 
 Repository Link: {{{repoLink}}}`,
 });

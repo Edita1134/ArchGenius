@@ -49,8 +49,8 @@ const prompt = ai.definePrompt({
 
   Based on this information, generate a high-level system architecture diagram that clearly outlines the main components, their interactions, and the overall structure of the system.
   The diagram should be easy to understand and suitable for presentation to stakeholders.
-  The diagram must be returned in raw Mermaid.js format, starting with "graph TD" and without any markdown formatting.
-  Consider architectural patterns, key technologies, and deployment considerations when creating the diagram.
+  The diagram must be returned in raw Mermaid.js format, starting with "graph TD".
+  Do not include any other text or formatting, only the diagram code itself.
 
   Diagram:`,
 });

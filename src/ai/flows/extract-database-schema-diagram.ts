@@ -33,7 +33,8 @@ const prompt = ai.definePrompt({
 
 You will analyze the code in the provided GitHub repository and extract the database schema.
 
-Generate a diagram representing the database tables, columns, and relationships. The diagram must be in raw Mermaid.js format, starting with "erDiagram" and without any markdown formatting.
+Generate a diagram representing the database tables, columns, and relationships. The diagram must be in raw Mermaid.js format, starting with "erDiagram".
+Do not include any other text or formatting, only the diagram code itself.
 
 Repository Link: {{{repoLink}}}`,
 });

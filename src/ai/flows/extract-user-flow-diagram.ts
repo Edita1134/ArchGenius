@@ -44,7 +44,8 @@ const prompt = ai.definePrompt({
 
   Analyze the provided codebase and extract the user interaction paths.
   Identify key user actions, the sequence of interactions, and any branching logic or dependencies.
-  Represent the user flow as a diagram using raw Mermaid.js syntax, starting with "graph TD" and without any markdown formatting.
+  Represent the user flow as a diagram using raw Mermaid.js syntax, starting with "graph TD".
+  Do not include any other text or formatting, only the diagram code itself.
 
   Here is the codebase:
 
