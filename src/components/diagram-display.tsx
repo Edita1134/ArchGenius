@@ -13,16 +13,17 @@ interface DiagramDisplayProps {
 }
 
 mermaid.initialize({
-    startOnLoad: true,
+    startOnLoad: false,
     theme: 'base',
     themeVariables: {
         background: '#ffffff',
-        primaryColor: '#f3f4f6',
-        primaryTextColor: '#1f2937',
-        primaryBorderColor: '#e5e7eb',
-        lineColor: '#6b7280',
-        textColor: '#111827',
-        secondaryColor: '#e5e7eb'
+        primaryColor: '#f0f4f8',
+        primaryTextColor: '#1e293b',
+        primaryBorderColor: '#e2e8f0',
+        lineColor: '#64748b',
+        textColor: '#0f172a',
+        secondaryColor: '#e2e8f0',
+        tertiaryColor: '#f8fafc',
     }
 });
 
@@ -33,19 +34,24 @@ export function DiagramDisplay({ title, icon: Icon, diagram, isLoading }: Diagra
     useEffect(() => {
         if (diagram && mermaidRef.current) {
             try {
-                mermaid.render('graphDiv', diagram, (svgCode) => {
+                mermaid.render('graphDiv-' + title.replace(/\s+/g, '-').toLowerCase(), diagram, (svgCode) => {
                     if (mermaidRef.current) {
                       mermaidRef.current.innerHTML = svgCode;
+                    }
+                }).catch(e => {
+                    console.error('Mermaid rendering error:', e);
+                    if (mermaidRef.current) {
+                        mermaidRef.current.innerHTML = `<pre class="text-left p-4 bg-secondary/30 rounded-md"><code>${diagram}</code></pre>`;
                     }
                 });
             } catch (error) {
                 console.error('Mermaid rendering error:', error);
                 if (mermaidRef.current) {
-                    mermaidRef.current.innerHTML = `<pre><code>${diagram}</code></pre>`;
+                    mermaidRef.current.innerHTML = `<pre class="text-left p-4 bg-secondary/30 rounded-md"><code>${diagram}</code></pre>`;
                 }
             }
         }
-    }, [diagram]);
+    }, [diagram, title]);
     
     return (
         <Card className="shadow-lg border-border/60 bg-card">
@@ -55,17 +61,17 @@ export function DiagramDisplay({ title, icon: Icon, diagram, isLoading }: Diagra
                 </div>
                 <CardTitle className="text-2xl font-bold tracking-tight">{title}</CardTitle>
             </CardHeader>
-            <CardContent className="min-h-[300px] flex items-center justify-center p-6 pt-0">
+            <CardContent className="min-h-[400px] flex items-center justify-center p-6 pt-0">
                 {isLoading ? (
                     <div className="space-y-4 w-full p-4">
-                        <Skeleton className="h-6 w-full" />
-                        <Skeleton className="h-6 w-[80%]" />
-                        <Skeleton className="h-6 w-full" />
-                        <Skeleton className="h-6 w-[90%]" />
-                        <Skeleton className="h-6 w-[60%]" />
+                        <Skeleton className="h-8 w-full" />
+                        <Skeleton className="h-8 w-[80%]" />
+                        <Skeleton className="h-8 w-full" />
+                        <Skeleton className="h-8 w-[90%]" />
+                        <Skeleton className="h-8 w-[60%]" />
                     </div>
                 ) : diagram ? (
-                    <div ref={mermaidRef} className="w-full flex justify-center"></div>
+                    <div ref={mermaidRef} className="w-full flex justify-center mermaid-diagram"></div>
                 ) : (
                     <p className="text-muted-foreground text-center py-12 px-4 text-lg">
                         Enter a repository URL and click &quot;Analyze&quot; to generate this diagram.

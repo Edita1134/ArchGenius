@@ -54,14 +54,14 @@ export default function ArchGeniusApp() {
 
   return (
     <div className="w-full max-w-6xl mx-auto space-y-12">
-      <Card className="shadow-lg border-border/40 bg-card">
-        <CardHeader className="text-center p-8">
+      <Card className="shadow-lg border-border/40 bg-card overflow-hidden">
+        <CardHeader className="text-center p-8 bg-secondary/30">
           <CardTitle className="text-4xl font-extrabold tracking-tight">Generate Architecture Diagrams</CardTitle>
-          <CardDescription className="text-lg text-muted-foreground pt-2">
-            Enter a public GitHub repository URL to visualize its architecture with AI.
+          <CardDescription className="text-lg text-muted-foreground pt-2 max-w-2xl mx-auto">
+            Enter a public GitHub repository URL to visualize its architecture, data flows, and more using AI.
           </CardDescription>
         </CardHeader>
-        <CardContent className="p-8 pt-0">
+        <CardContent className="p-8">
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col sm:flex-row items-start gap-4 max-w-3xl mx-auto">
               <FormField
@@ -75,17 +75,17 @@ export default function ArchGeniusApp() {
                       <FormControl>
                         <Input
                           placeholder="https://github.com/user/repo"
-                          className="pl-12 h-14 text-lg"
+                          className="pl-12 h-14 text-base"
                           {...field}
                           disabled={isPending}
                         />
                       </FormControl>
                     </div>
-                    <FormMessage className="pt-2"/>
+                    <FormMessage className="pt-2" />
                   </FormItem>
                 )}
               />
-              <Button type="submit" disabled={isPending} className="w-full sm:w-auto h-14 px-10 text-lg bg-primary text-primary-foreground hover:bg-primary/90 shadow-md">
+              <Button type="submit" disabled={isPending} className="w-full sm:w-auto h-14 px-10 text-lg bg-primary text-primary-foreground hover:bg-primary/90 shadow-md transition-all duration-200">
                 {isPending ? (
                   <>
                     <Loader2 className="mr-2 h-6 w-6 animate-spin" />
@@ -99,69 +99,71 @@ export default function ArchGeniusApp() {
           </Form>
         </CardContent>
       </Card>
-      
+
       <Tabs defaultValue="data-flow" className="w-full">
-        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-5 bg-muted h-auto p-2 rounded-lg">
-          <TabsTrigger value="data-flow" className="py-3 text-base">
-            <BarChart className="mr-2 h-5 w-5" />
-            Data Flow
-          </TabsTrigger>
-          <TabsTrigger value="user-flow" className="py-3 text-base">
-            <Route className="mr-2 h-5 w-5" />
-            User Flow
-          </TabsTrigger>
-          <TabsTrigger value="system-architecture" className="py-3 text-base">
-            <Share2 className="mr-2 h-5 w-5" />
-            System Arch
-          </TabsTrigger>
-          <TabsTrigger value="database-schema" className="py-3 text-base">
-            <Database className="mr-2 h-5 w-5" />
-            DB Schema
-          </TabsTrigger>
-          <TabsTrigger value="api-interaction" className="py-3 text-base">
-            <Network className="mr-2 h-5 w-5" />
-            API Interaction
-          </TabsTrigger>
-        </TabsList>
+        <div className="flex justify-center">
+            <TabsList className="grid w-full max-w-3xl grid-cols-2 sm:grid-cols-5 bg-muted h-auto p-2 rounded-lg">
+                <TabsTrigger value="data-flow" className="py-3 text-base">
+                    <BarChart className="mr-2 h-5 w-5" />
+                    Data Flow
+                </TabsTrigger>
+                <TabsTrigger value="user-flow" className="py-3 text-base">
+                    <Route className="mr-2 h-5 w-5" />
+                    User Flow
+                </TabsTrigger>
+                <TabsTrigger value="system-architecture" className="py-3 text-base">
+                    <Share2 className="mr-2 h-5 w-5" />
+                    System Arch
+                </TabsTrigger>
+                <TabsTrigger value="database-schema" className="py-3 text-base">
+                    <Database className="mr-2 h-5 w-5" />
+                    DB Schema
+                </TabsTrigger>
+                <TabsTrigger value="api-interaction" className="py-3 text-base">
+                    <Network className="mr-2 h-5 w-5" />
+                    API Interaction
+                </TabsTrigger>
+            </TabsList>
+        </div>
         <TabsContent value="data-flow" className="mt-6">
-            <DiagramDisplay
-                title="Data Flow Diagram"
-                icon={BarChart}
-                diagram={diagrams?.dataFlow?.diagram}
-                isLoading={isPending && !diagrams}
-            />
+          <DiagramDisplay
+            title="Data Flow Diagram"
+            icon={BarChart}
+            diagram={diagrams?.dataFlow?.diagram}
+            isLoading={isPending && !diagrams}
+          />
         </TabsContent>
         <TabsContent value="user-flow" className="mt-6">
-            <DiagramDisplay
-                title="User Flow Diagram"
-                icon={Route}
-                diagram={diagrams?.userFlow?.diagram}
-                isLoading={isPending && !diagrams}
-            />
+          <DiagramDisplay
+            title="User Flow Diagram"
+            icon={Route}
+            diagram={diagrams?.userFlow?.diagram}
+            isLoading={isPending && !diagrams}
+          />
         </TabsContent>
         <TabsContent value="system-architecture" className="mt-6">
-            <DiagramDisplay
-                title="System Architecture Diagram"
-                icon={Share2}
-                diagram={diagrams?.systemArchitecture?.diagram}
-                isLoading={isPending && !diagrams}
-            />
+          <DiagramDisplay
+            title="System Architecture Diagram"
+            icon={Share2}
+            diagram={diagrams?.systemArchitecture?.diagram}
+            isLoading={isPending && !diagrams}
+          />
         </TabsContent>
         <TabsContent value="database-schema" className="mt-6">
-            <DiagramDisplay
-                title="Database Schema Diagram"
-                icon={Database}
-                diagram={diagrams?.databaseSchema?.diagram}
-                isLoading={isPending && !diagrams}
-            />
+          <DiagramDisplay
+            title="Database Schema Diagram"
+            icon={Database}
+            diagram={diagrams?.databaseSchema?.diagram}
+            isLoading={isPending && !diagrams}
+          />
         </TabsContent>
         <TabsContent value="api-interaction" className="mt-6">
-            <DiagramDisplay
-                title="API Interaction Diagram"
-                icon={Network}
-                diagram={diagrams?.apiInteraction?.diagram}
-                isLoading={isPending && !diagrams}
-            />
+          <DiagramDisplay
+            title="API Interaction Diagram"
+            icon={Network}
+            diagram={diagrams?.apiInteraction?.diagram}
+            isLoading={isPending && !diagrams}
+          />
         </TabsContent>
       </Tabs>
     </div>
