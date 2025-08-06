@@ -54,7 +54,7 @@ export default function ArchGeniusApp() {
 
   return (
     <div className="w-full max-w-6xl mx-auto space-y-12">
-      <Card className="shadow-2xl border-primary/20 bg-card/80 backdrop-blur-sm">
+      <Card className="shadow-lg border-border/40 bg-card">
         <CardHeader className="text-center p-8">
           <CardTitle className="text-4xl font-extrabold tracking-tight">Generate Architecture Diagrams</CardTitle>
           <CardDescription className="text-lg text-muted-foreground pt-2">
@@ -101,7 +101,7 @@ export default function ArchGeniusApp() {
       </Card>
       
       <Tabs defaultValue="data-flow" className="w-full">
-        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-5 bg-card/80 h-auto p-2 rounded-lg">
+        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-5 bg-muted h-auto p-2 rounded-lg">
           <TabsTrigger value="data-flow" className="py-3 text-base">
             <BarChart className="mr-2 h-5 w-5" />
             Data Flow

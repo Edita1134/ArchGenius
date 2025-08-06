@@ -1,5 +1,7 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
+import mermaid from 'mermaid';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -10,9 +12,43 @@ interface DiagramDisplayProps {
     isLoading: boolean;
 }
 
+mermaid.initialize({
+    startOnLoad: true,
+    theme: 'base',
+    themeVariables: {
+        background: '#ffffff',
+        primaryColor: '#f3f4f6',
+        primaryTextColor: '#1f2937',
+        primaryBorderColor: '#e5e7eb',
+        lineColor: '#6b7280',
+        textColor: '#111827',
+        secondaryColor: '#e5e7eb'
+    }
+});
+
+
 export function DiagramDisplay({ title, icon: Icon, diagram, isLoading }: DiagramDisplayProps) {
+    const mermaidRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (diagram && mermaidRef.current) {
+            try {
+                mermaid.render('graphDiv', diagram, (svgCode) => {
+                    if (mermaidRef.current) {
+                      mermaidRef.current.innerHTML = svgCode;
+                    }
+                });
+            } catch (error) {
+                console.error('Mermaid rendering error:', error);
+                if (mermaidRef.current) {
+                    mermaidRef.current.innerHTML = `<pre><code>${diagram}</code></pre>`;
+                }
+            }
+        }
+    }, [diagram]);
+    
     return (
-        <Card className="shadow-lg border-border/60 bg-card/80 backdrop-blur-sm">
+        <Card className="shadow-lg border-border/60 bg-card">
             <CardHeader className="flex flex-row items-center gap-4 p-6">
                 <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center border border-primary/20">
                     <Icon className="w-6 h-6 text-primary" />
@@ -29,9 +65,7 @@ export function DiagramDisplay({ title, icon: Icon, diagram, isLoading }: Diagra
                         <Skeleton className="h-6 w-[60%]" />
                     </div>
                 ) : diagram ? (
-                    <pre className="bg-muted/50 p-6 rounded-lg overflow-x-auto text-sm w-full font-mono leading-relaxed">
-                        <code>{diagram}</code>
-                    </pre>
+                    <div ref={mermaidRef} className="w-full flex justify-center"></div>
                 ) : (
                     <p className="text-muted-foreground text-center py-12 px-4 text-lg">
                         Enter a repository URL and click &quot;Analyze&quot; to generate this diagram.
