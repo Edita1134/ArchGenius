@@ -39,9 +39,7 @@ graph TD
     A[Client] -->|Request| B(API Gateway)
     B --> C{Auth Service}
     C -->|Valid| D[User Service]
-    C -->|Invalid| A
     B --> E[Product Service]
-    B --> F[Order Service]
 `,
 });
 

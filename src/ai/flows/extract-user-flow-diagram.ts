@@ -51,10 +51,6 @@ const prompt = ai.definePrompt({
       B --> C{User Logged In?}
       C -- Yes --> D[Dashboard]
       C -- No --> E[Login Page]
-      E --> F(Submit Credentials)
-      F --> D
-      D --> G[Logout]
-      G --> B
   `,
 });
 

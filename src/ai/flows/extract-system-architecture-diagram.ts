@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -52,11 +53,7 @@ const prompt = ai.definePrompt({
       A[Users] --> B(Load Balancer)
       B --> C[Web Server 1]
       B --> D[Web Server 2]
-      C --> E{API Gateway}
-      D --> E
-      E --> F[Microservices]
-      E --> G(Database)
-      E --> H(Cache)
+      C --> G(Database)
   `,
 });
 

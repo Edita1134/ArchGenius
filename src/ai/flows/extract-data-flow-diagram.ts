@@ -39,7 +39,6 @@ graph TD
     A[User] --> B(WebApp)
     B --> C{API Server}
     C --> D[Database]
-    C --> E[Auth Service]
 `,
 });
 
