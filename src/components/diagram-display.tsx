@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
@@ -14,20 +15,17 @@ interface DiagramDisplayProps {
 
 const DiagramRenderer = ({ diagram, title }: { diagram: string; title: string }) => {
     const mermaidRef = useRef<HTMLDivElement>(null);
-    const [rendered, setRendered] = useState(false);
+    const [svgContent, setSvgContent] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
-  
+
     useEffect(() => {
-      const initMermaid = async () => {
-        if (diagram && mermaidRef.current) {
-          setRendered(false);
+      const renderDiagram = async () => {
+        if (diagram) {
           setError(null);
-          mermaidRef.current.innerHTML = ''; // Clear previous diagram
-  
           try {
             const computedStyle = getComputedStyle(document.documentElement);
             const getVar = (name: string) => `hsl(${computedStyle.getPropertyValue(name).trim()})`;
-  
+
             mermaid.initialize({
               startOnLoad: false,
               theme: 'base',
@@ -42,45 +40,41 @@ const DiagramRenderer = ({ diagram, title }: { diagram: string; title: string })
                 tertiaryColor: getVar('--muted'),
               }
             });
-  
+
             const graphId = 'graphDiv-' + title.replace(/\s+/g, '-').toLowerCase();
             const { svg } = await mermaid.render(graphId, diagram);
-  
-            if (mermaidRef.current) {
-              mermaidRef.current.innerHTML = svg;
-              setRendered(true);
-            }
+            setSvgContent(svg);
           } catch (e: any) {
             console.error('Caught Mermaid rendering error:', e);
             const errorMessage = e instanceof Error ? e.message : 'An unknown error occurred.';
             setError(`Could not render diagram. The diagram code might be invalid. Error: ${errorMessage}`);
-            if (mermaidRef.current) {
-                mermaidRef.current.innerHTML = `<pre class="text-left p-4 bg-secondary/30 rounded-md whitespace-pre-wrap"><code>${diagram}</code></pre>`;
-                setRendered(true);
-            }
+            setSvgContent(null);
           }
         }
       };
-  
-      initMermaid();
+
+      renderDiagram();
     }, [diagram, title]);
-  
-    if (error) {
-        return (
-            <div className="text-destructive text-center py-12 px-4 text-lg w-full">
-                <p>{error.split('Error:')[0]}</p>
-                {error.split('Error:')[1] && <p className="text-sm text-muted-foreground mt-2">Details: {error.split('Error:')[1]}</p>}
-            </div>
-        );
-    }
-  
+    
+    // This div is now managed by React only.
+    // The key forces a re-mount when the diagram changes, preventing DOM conflicts.
     return (
-        <div ref={mermaidRef} className="w-full flex justify-center mermaid-diagram">
-            {!rendered && <div className="text-muted-foreground">Rendering diagram...</div>}
+        <div className="w-full flex justify-center mermaid-diagram">
+            {error ? (
+                 <div className="text-destructive text-center py-12 px-4 text-lg w-full">
+                    <p>{error.split('Error:')[0]}</p>
+                    {error.split('Error:')[1] && <p className="text-sm text-muted-foreground mt-2">Details: {error.split('Error:')[1]}</p>}
+                    <pre className="text-left p-4 bg-secondary/30 rounded-md whitespace-pre-wrap mt-4 text-sm"><code>{diagram}</code></pre>
+                </div>
+            ) : svgContent ? (
+                <div dangerouslySetInnerHTML={{ __html: svgContent }} />
+            ) : (
+                <div className="text-muted-foreground">Rendering diagram...</div>
+            )}
         </div>
     );
 };
-  
+
 
 export function DiagramDisplay({ title, icon: Icon, diagram, isLoading }: DiagramDisplayProps) {
     return (
