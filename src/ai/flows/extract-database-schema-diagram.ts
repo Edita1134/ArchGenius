@@ -30,9 +30,32 @@ const prompt = ai.definePrompt({
   input: {schema: ExtractDatabaseSchemaDiagramInputSchema},
   output: {schema: ExtractDatabaseSchemaDiagramOutputSchema},
   prompt: `You are an expert database architect.
+Generate a database schema diagram with users, posts, and comments tables.
+The diagram must be in raw Mermaid.js format and must start with "erDiagram".
+Do not include any other text, comments, or markdown formatting.
 
-Generate a diagram representing a typical database schema with users, posts, and comments tables and their relationships. The diagram must be in raw Mermaid.js format, starting with "erDiagram".
-Do not include any other text or formatting, only the diagram code itself.
+Example of a valid diagram:
+erDiagram
+    USERS ||--o{ POSTS : "writes"
+    POSTS ||--o{ COMMENTS : "has"
+    USERS ||--o{ COMMENTS : "writes"
+    USERS {
+        int id PK
+        string name
+        string email
+    }
+    POSTS {
+        int id PK
+        string title
+        string content
+        int user_id FK
+    }
+    COMMENTS {
+        int id PK
+        string text
+        int user_id FK
+        int post_id FK
+    }
 `,
 });
 

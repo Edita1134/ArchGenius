@@ -43,13 +43,21 @@ const prompt = ai.definePrompt({
   input: {schema: ExtractSystemArchitectureDiagramInputSchema},
   output: {schema: ExtractSystemArchitectureDiagramOutputSchema},
   prompt: `You are a solution architect.
+  Generate a high-level system architecture diagram for a standard web application.
+  The diagram must be in raw Mermaid.js format and must start with "graph TD".
+  Do not include any other text, comments, or markdown formatting.
 
-  Based on the context of a standard web application, generate a high-level system architecture diagram that clearly outlines the main components (like web server, API, database), their interactions, and the overall structure of the system.
-  The diagram should be easy to understand and suitable for presentation to stakeholders.
-  The diagram must be returned in raw Mermaid.js format, starting with "graph TD".
-  Do not include any other text or formatting, only the diagram code itself.
-
-  Diagram:`,
+  Example of a valid diagram:
+  graph TD
+      A[Users] --> B(Load Balancer)
+      B --> C[Web Server 1]
+      B --> D[Web Server 2]
+      C --> E{API Gateway}
+      D --> E
+      E --> F[Microservices]
+      E --> G(Database)
+      E --> H(Cache)
+  `,
 });
 
 const extractSystemArchitectureDiagramFlow = ai.defineFlow(

@@ -40,11 +40,21 @@ const prompt = ai.definePrompt({
   name: 'extractUserFlowDiagramPrompt',
   input: {schema: ExtractUserFlowDiagramInputSchema},
   output: {schema: ExtractUserFlowDiagramOutputSchema},
-  prompt: `You are an expert software architect specializing in user flows.
+  prompt: `You are an expert software architect.
+  Generate a user flow diagram for a typical web application.
+  The diagram must be in raw Mermaid.js format and must start with "graph TD".
+  Do not include any other text, comments, or markdown formatting.
 
-  Generate a user flow diagram for a typical web application, including steps like landing page, login, dashboard, and logout.
-  Represent the user flow as a diagram using raw Mermaid.js syntax, starting with "graph TD".
-  Do not include any other text or formatting, only the diagram code itself.
+  Example of a valid diagram:
+  graph TD
+      A[Start] --> B(Visit Homepage)
+      B --> C{User Logged In?}
+      C -- Yes --> D[Dashboard]
+      C -- No --> E[Login Page]
+      E --> F(Submit Credentials)
+      F --> D
+      D --> G[Logout]
+      G --> B
   `,
 });
 

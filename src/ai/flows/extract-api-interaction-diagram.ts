@@ -29,10 +29,19 @@ const prompt = ai.definePrompt({
   name: 'extractApiInteractionDiagramPrompt',
   input: {schema: ExtractApiInteractionDiagramInputSchema},
   output: {schema: ExtractApiInteractionDiagramOutputSchema},
-  prompt: `You are an expert software architect specializing in API interaction diagrams.
+  prompt: `You are an expert software architect.
+Generate an API interaction diagram for a standard web application.
+The diagram must be in raw Mermaid.js format and must start with "graph TD".
+Do not include any other text, comments, or markdown formatting.
 
-Generate a diagram representing the API endpoints, the data exchanged, and the services involved for a standard web application. The diagram must be in raw Mermaid.js format, starting with "graph TD".
-Do not include any other text or formatting, only the diagram code itself.
+Example of a valid diagram:
+graph TD
+    A[Client] -->|Request| B(API Gateway)
+    B --> C{Authentication}
+    C -->|Valid| D(User Service)
+    C -->|Invalid| A
+    B --> E(Product Service)
+    B --> F(Order Service)
 `,
 });
 
