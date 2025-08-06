@@ -22,9 +22,9 @@ export function DiagramDisplay({ title, icon: Icon, diagram, isLoading }: Diagra
             if (diagram && mermaidRef.current) {
                 setRendered(false);
                 setError(null);
-                // Clear previous diagram before rendering a new one
-                mermaidRef.current.innerHTML = '';
+                
                 try {
+                    // This is a client-side only operation.
                     const computedStyle = getComputedStyle(document.documentElement);
                     const getVar = (name: string) => computedStyle.getPropertyValue(name).trim();
 
@@ -32,26 +32,28 @@ export function DiagramDisplay({ title, icon: Icon, diagram, isLoading }: Diagra
                         startOnLoad: false,
                         theme: 'base',
                         themeVariables: {
-                            background: getVar('--card'),
-                            primaryColor: getVar('--primary'),
-                            primaryTextColor: getVar('--primary-foreground'),
-                            primaryBorderColor: getVar('--border'),
-                            lineColor: getVar('--primary'),
-                            textColor: getVar('--foreground'),
-                            secondaryColor: getVar('--secondary'),
-                            tertiaryColor: getVar('--muted'),
+                            background: `hsl(${getVar('--card')})`,
+                            primaryColor: `hsl(${getVar('--primary')})`,
+                            primaryTextColor: `hsl(${getVar('--primary-foreground')})`,
+                            primaryBorderColor: `hsl(${getVar('--border')})`,
+                            lineColor: `hsl(${getVar('--primary')})`,
+                            textColor: `hsl(${getVar('--foreground')})`,
+                            secondaryColor: `hsl(${getVar('--secondary')})`,
+                            tertiaryColor: `hsl(${getVar('--muted')})`,
                         }
                     });
 
                     const graphId = 'graphDiv-' + title.replace(/\s+/g, '-').toLowerCase();
                     const { svg } = await mermaid.render(graphId, diagram);
+                    
                     if (mermaidRef.current) {
                       mermaidRef.current.innerHTML = svg;
                       setRendered(true);
                     }
                 } catch (e: any) {
                     console.error('Caught Mermaid rendering error:', e);
-                    setError('Could not render diagram. The diagram code might be invalid.');
+                    const errorMessage = e instanceof Error ? e.message : 'An unknown error occurred.';
+                    setError(`Could not render diagram. The diagram code might be invalid. Error: ${errorMessage}`);
                     if (mermaidRef.current) {
                         mermaidRef.current.innerHTML = `<pre class="text-left p-4 bg-secondary/30 rounded-md whitespace-pre-wrap"><code>${diagram}</code></pre>`;
                         setRendered(true);
@@ -63,6 +65,7 @@ export function DiagramDisplay({ title, icon: Icon, diagram, isLoading }: Diagra
             }
         };
         
+        // Ensure mermaid is only run on the client side
         if (typeof window !== 'undefined') {
             initMermaid();
         }
@@ -87,7 +90,10 @@ export function DiagramDisplay({ title, icon: Icon, diagram, isLoading }: Diagra
                         <Skeleton className="h-8 w-[60%]" />
                     </div>
                 ) : error ? (
-                    <p className="text-destructive text-center py-12 px-4 text-lg">{error}</p>
+                    <div className="text-destructive text-center py-12 px-4 text-lg w-full">
+                      <p>{error.split('Error:')[0]}</p>
+                      {error.split('Error:')[1] && <p className="text-sm text-muted-foreground mt-2">Details: {error.split('Error:')[1]}</p>}
+                    </div>
                 ) : diagram ? (
                     <div ref={mermaidRef} className="w-full flex justify-center mermaid-diagram">
                         {!rendered && <div className="text-muted-foreground">Rendering diagram...</div>}

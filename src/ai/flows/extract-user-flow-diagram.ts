@@ -24,7 +24,7 @@ export type ExtractUserFlowDiagramInput = z.infer<
 const ExtractUserFlowDiagramOutputSchema = z.object({
   diagram: z
     .string()
-    .describe('The user flow diagram, in raw Mermaid.js format.'),
+    .describe('The user flow diagram, in raw Mermaid.js format, starting with "graph TD".'),
 });
 export type ExtractUserFlowDiagramOutput = z.infer<
   typeof ExtractUserFlowDiagramOutputSchema
@@ -44,7 +44,7 @@ const prompt = ai.definePrompt({
 
   Analyze the provided codebase and extract the user interaction paths.
   Identify key user actions, the sequence of interactions, and any branching logic or dependencies.
-  Represent the user flow as a diagram using raw Mermaid.js syntax, without any markdown formatting.
+  Represent the user flow as a diagram using raw Mermaid.js syntax, starting with "graph TD" and without any markdown formatting.
 
   Here is the codebase:
 

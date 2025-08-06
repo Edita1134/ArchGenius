@@ -17,7 +17,7 @@ const ExtractDataFlowDiagramInputSchema = z.object({
 export type ExtractDataFlowDiagramInput = z.infer<typeof ExtractDataFlowDiagramInputSchema>;
 
 const ExtractDataFlowDiagramOutputSchema = z.object({
-  diagram: z.string().describe('The data flow diagram in raw Mermaid.js format.'),
+  diagram: z.string().describe('The data flow diagram in raw Mermaid.js format, starting with "graph TD".'),
 });
 export type ExtractDataFlowDiagramOutput = z.infer<typeof ExtractDataFlowDiagramOutputSchema>;
 
@@ -33,7 +33,7 @@ const prompt = ai.definePrompt({
 
 You will analyze the code in the provided GitHub repository and extract the data flow.
 
-Generate a diagram representing the flow of data through the system, including data sources, transformations, and destinations. The diagram should be in raw Mermaid.js format, without any markdown formatting.
+Generate a diagram representing the flow of data through the system, including data sources, transformations, and destinations. The diagram must be in raw Mermaid.js format, starting with "graph TD" and without any markdown formatting.
 
 Repository Link: {{{repoLink}}}`,
 });

@@ -17,7 +17,7 @@ const ExtractDatabaseSchemaDiagramInputSchema = z.object({
 export type ExtractDatabaseSchemaDiagramInput = z.infer<typeof ExtractDatabaseSchemaDiagramInputSchema>;
 
 const ExtractDatabaseSchemaDiagramOutputSchema = z.object({
-  diagram: z.string().describe('The database schema diagram in raw Mermaid.js format.'),
+  diagram: z.string().describe('The database schema diagram in raw Mermaid.js format, starting with "erDiagram".'),
 });
 export type ExtractDatabaseSchemaDiagramOutput = z.infer<typeof ExtractDatabaseSchemaDiagramOutputSchema>;
 
@@ -33,7 +33,7 @@ const prompt = ai.definePrompt({
 
 You will analyze the code in the provided GitHub repository and extract the database schema.
 
-Generate a diagram representing the database tables, columns, and relationships. The diagram should be in raw Mermaid.js format, without any markdown formatting.
+Generate a diagram representing the database tables, columns, and relationships. The diagram must be in raw Mermaid.js format, starting with "erDiagram" and without any markdown formatting.
 
 Repository Link: {{{repoLink}}}`,
 });
