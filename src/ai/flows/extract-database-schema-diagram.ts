@@ -31,12 +31,9 @@ const prompt = ai.definePrompt({
   output: {schema: ExtractDatabaseSchemaDiagramOutputSchema},
   prompt: `You are an expert database architect.
 
-You will analyze the code in the provided GitHub repository and extract the database schema.
-
-Generate a diagram representing the database tables, columns, and relationships. The diagram must be in raw Mermaid.js format, starting with "erDiagram".
+Generate a diagram representing a typical database schema with users, posts, and comments tables and their relationships. The diagram must be in raw Mermaid.js format, starting with "erDiagram".
 Do not include any other text or formatting, only the diagram code itself.
-
-Repository Link: {{{repoLink}}}`,
+`,
 });
 
 const extractDatabaseSchemaDiagramFlow = ai.defineFlow(

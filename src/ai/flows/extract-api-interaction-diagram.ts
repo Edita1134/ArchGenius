@@ -31,12 +31,9 @@ const prompt = ai.definePrompt({
   output: {schema: ExtractApiInteractionDiagramOutputSchema},
   prompt: `You are an expert software architect specializing in API interaction diagrams.
 
-You will analyze the code in the provided GitHub repository and extract the API interactions.
-
-Generate a diagram representing the API endpoints, the data exchanged, and the services involved. The diagram must be in raw Mermaid.js format, starting with "graph TD".
+Generate a diagram representing the API endpoints, the data exchanged, and the services involved for a standard web application. The diagram must be in raw Mermaid.js format, starting with "graph TD".
 Do not include any other text or formatting, only the diagram code itself.
-
-Repository Link: {{{repoLink}}}`,
+`,
 });
 
 const extractApiInteractionDiagramFlow = ai.defineFlow(

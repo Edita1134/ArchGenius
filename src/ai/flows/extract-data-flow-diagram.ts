@@ -31,12 +31,9 @@ const prompt = ai.definePrompt({
   output: {schema: ExtractDataFlowDiagramOutputSchema},
   prompt: `You are an expert software architect specializing in data flow diagrams.
 
-You will analyze the code in the provided GitHub repository and extract the data flow.
-
-Generate a diagram representing the flow of data through the system, including data sources, transformations, and destinations. The diagram must be in raw Mermaid.js format, starting with "graph TD".
+Generate a diagram representing the flow of data through a standard web application, including data sources, transformations, and destinations. The diagram must be in raw Mermaid.js format, starting with "graph TD".
 Do not include any other text or formatting, only the diagram code itself.
-
-Repository Link: {{{repoLink}}}`,
+`,
 });
 
 const extractDataFlowDiagramFlow = ai.defineFlow(

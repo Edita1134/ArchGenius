@@ -40,18 +40,11 @@ const prompt = ai.definePrompt({
   name: 'extractUserFlowDiagramPrompt',
   input: {schema: ExtractUserFlowDiagramInputSchema},
   output: {schema: ExtractUserFlowDiagramOutputSchema},
-  prompt: `You are an expert software architect specializing in reverse engineering user flows from code.
+  prompt: `You are an expert software architect specializing in user flows.
 
-  Analyze the provided codebase and extract the user interaction paths.
-  Identify key user actions, the sequence of interactions, and any branching logic or dependencies.
+  Generate a user flow diagram for a typical web application, including steps like landing page, login, dashboard, and logout.
   Represent the user flow as a diagram using raw Mermaid.js syntax, starting with "graph TD".
   Do not include any other text or formatting, only the diagram code itself.
-
-  Here is the codebase:
-
-  \`\`\`
-  {{{codebase}}}
-  \`\`\`
   `,
 });
 

@@ -42,12 +42,9 @@ const prompt = ai.definePrompt({
   name: 'extractSystemArchitectureDiagramPrompt',
   input: {schema: ExtractSystemArchitectureDiagramInputSchema},
   output: {schema: ExtractSystemArchitectureDiagramOutputSchema},
-  prompt: `You are a solution architect tasked with creating a system architecture diagram from a given codebase description and context.
+  prompt: `You are a solution architect.
 
-  Description: {{{codebaseDescription}}}
-  Context: {{{relevantContext}}}
-
-  Based on this information, generate a high-level system architecture diagram that clearly outlines the main components, their interactions, and the overall structure of the system.
+  Based on the context of a standard web application, generate a high-level system architecture diagram that clearly outlines the main components (like web server, API, database), their interactions, and the overall structure of the system.
   The diagram should be easy to understand and suitable for presentation to stakeholders.
   The diagram must be returned in raw Mermaid.js format, starting with "graph TD".
   Do not include any other text or formatting, only the diagram code itself.
