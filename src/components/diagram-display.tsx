@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import mermaid from 'mermaid';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -12,45 +12,60 @@ interface DiagramDisplayProps {
     isLoading: boolean;
 }
 
-mermaid.initialize({
-    startOnLoad: false,
-    theme: 'base',
-    themeVariables: {
-        background: '#ffffff',
-        primaryColor: '#f0f4f8',
-        primaryTextColor: '#1e293b',
-        primaryBorderColor: '#e2e8f0',
-        lineColor: '#64748b',
-        textColor: '#0f172a',
-        secondaryColor: '#e2e8f0',
-        tertiaryColor: '#f8fafc',
-    }
-});
-
+// Unique ID for Mermaid initialization
+const mermaidId = `mermaid-theme-provider-${Math.floor(Math.random() * 10000)}`;
 
 export function DiagramDisplay({ title, icon: Icon, diagram, isLoading }: DiagramDisplayProps) {
     const mermaidRef = useRef<HTMLDivElement>(null);
+    const [rendered, setRendered] = useState(false);
 
     useEffect(() => {
-        if (diagram && mermaidRef.current) {
-            try {
-                mermaid.render('graphDiv-' + title.replace(/\s+/g, '-').toLowerCase(), diagram, (svgCode) => {
+        const initMermaid = async () => {
+            if (diagram && mermaidRef.current) {
+                setRendered(false);
+                try {
+                    // We need to get the computed style for CSS variables on the client
+                    const computedStyle = getComputedStyle(document.documentElement);
+                    const getVar = (name: string) => `hsl(${computedStyle.getPropertyValue(name).trim()})`;
+
+                    mermaid.initialize({
+                        startOnLoad: false,
+                        theme: 'base',
+                        themeVariables: {
+                            background: getVar('--card'),
+                            primaryColor: getVar('--primary'),
+                            primaryTextColor: getVar('--primary-foreground'),
+                            primaryBorderColor: getVar('--border'),
+                            lineColor: getVar('--primary'),
+                            textColor: getVar('--foreground'),
+                            secondaryColor: getVar('--secondary'),
+                            tertiaryColor: getVar('--muted'),
+                        }
+                    });
+
+                    const graphId = 'graphDiv-' + title.replace(/\s+/g, '-').toLowerCase();
+                    const svgCode = await mermaid.render(graphId, diagram);
                     if (mermaidRef.current) {
                       mermaidRef.current.innerHTML = svgCode;
+                      setRendered(true);
                     }
-                }).catch(e => {
-                    console.error('Mermaid rendering error:', e);
+                } catch (error) {
+                    console.error('Caught Mermaid rendering error:', error);
                     if (mermaidRef.current) {
-                        mermaidRef.current.innerHTML = `<pre class="text-left p-4 bg-secondary/30 rounded-md"><code>${diagram}</code></pre>`;
+                        mermaidRef.current.innerHTML = `<pre class="text-left p-4 bg-secondary/30 rounded-md whitespace-pre-wrap"><code>${diagram}</code></pre>`;
+                        setRendered(true);
                     }
-                });
-            } catch (error) {
-                console.error('Mermaid rendering error:', error);
-                if (mermaidRef.current) {
-                    mermaidRef.current.innerHTML = `<pre class="text-left p-4 bg-secondary/30 rounded-md"><code>${diagram}</code></pre>`;
                 }
+            } else if (mermaidRef.current) {
+                mermaidRef.current.innerHTML = '';
             }
+        };
+        
+        // Only run mermaid on the client side
+        if (typeof window !== 'undefined') {
+            initMermaid();
         }
+
     }, [diagram, title]);
     
     return (
@@ -71,7 +86,9 @@ export function DiagramDisplay({ title, icon: Icon, diagram, isLoading }: Diagra
                         <Skeleton className="h-8 w-[60%]" />
                     </div>
                 ) : diagram ? (
-                    <div ref={mermaidRef} className="w-full flex justify-center mermaid-diagram"></div>
+                    <div ref={mermaidRef} className="w-full flex justify-center mermaid-diagram">
+                        {!rendered && <div className="text-muted-foreground">Rendering diagram...</div>}
+                    </div>
                 ) : (
                     <p className="text-muted-foreground text-center py-12 px-4 text-lg">
                         Enter a repository URL and click &quot;Analyze&quot; to generate this diagram.
