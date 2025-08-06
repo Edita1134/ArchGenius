@@ -12,21 +12,21 @@ interface DiagramDisplayProps {
     isLoading: boolean;
 }
 
-// Unique ID for Mermaid initialization
-const mermaidId = `mermaid-theme-provider-${Math.floor(Math.random() * 10000)}`;
-
 export function DiagramDisplay({ title, icon: Icon, diagram, isLoading }: DiagramDisplayProps) {
     const mermaidRef = useRef<HTMLDivElement>(null);
     const [rendered, setRendered] = useState(false);
+    const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
         const initMermaid = async () => {
             if (diagram && mermaidRef.current) {
                 setRendered(false);
+                setError(null);
+                // Clear previous diagram before rendering a new one
+                mermaidRef.current.innerHTML = '';
                 try {
-                    // We need to get the computed style for CSS variables on the client
                     const computedStyle = getComputedStyle(document.documentElement);
-                    const getVar = (name: string) => `hsl(${computedStyle.getPropertyValue(name).trim()})`;
+                    const getVar = (name: string) => computedStyle.getPropertyValue(name).trim();
 
                     mermaid.initialize({
                         startOnLoad: false,
@@ -44,13 +44,14 @@ export function DiagramDisplay({ title, icon: Icon, diagram, isLoading }: Diagra
                     });
 
                     const graphId = 'graphDiv-' + title.replace(/\s+/g, '-').toLowerCase();
-                    const svgCode = await mermaid.render(graphId, diagram);
+                    const { svg } = await mermaid.render(graphId, diagram);
                     if (mermaidRef.current) {
-                      mermaidRef.current.innerHTML = svgCode;
+                      mermaidRef.current.innerHTML = svg;
                       setRendered(true);
                     }
-                } catch (error) {
-                    console.error('Caught Mermaid rendering error:', error);
+                } catch (e: any) {
+                    console.error('Caught Mermaid rendering error:', e);
+                    setError('Could not render diagram. The diagram code might be invalid.');
                     if (mermaidRef.current) {
                         mermaidRef.current.innerHTML = `<pre class="text-left p-4 bg-secondary/30 rounded-md whitespace-pre-wrap"><code>${diagram}</code></pre>`;
                         setRendered(true);
@@ -58,10 +59,10 @@ export function DiagramDisplay({ title, icon: Icon, diagram, isLoading }: Diagra
                 }
             } else if (mermaidRef.current) {
                 mermaidRef.current.innerHTML = '';
+                setError(null);
             }
         };
         
-        // Only run mermaid on the client side
         if (typeof window !== 'undefined') {
             initMermaid();
         }
@@ -85,6 +86,8 @@ export function DiagramDisplay({ title, icon: Icon, diagram, isLoading }: Diagra
                         <Skeleton className="h-8 w-[90%]" />
                         <Skeleton className="h-8 w-[60%]" />
                     </div>
+                ) : error ? (
+                    <p className="text-destructive text-center py-12 px-4 text-lg">{error}</p>
                 ) : diagram ? (
                     <div ref={mermaidRef} className="w-full flex justify-center mermaid-diagram">
                         {!rendered && <div className="text-muted-foreground">Rendering diagram...</div>}
