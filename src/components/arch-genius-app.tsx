@@ -64,7 +64,7 @@ export default function ArchGeniusApp() {
         </CardHeader>
         <CardContent className="p-8">
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col sm:flex-row items-start gap-4 max-w-3xl mx-auto">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col sm:flex-row items-center gap-4 max-w-3xl mx-auto">
               <FormField
                 control={form.control}
                 name="repoUrl"
@@ -86,7 +86,7 @@ export default function ArchGeniusApp() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" disabled={isPending} className="w-full sm:w-auto h-14 px-10 text-lg bg-primary text-primary-foreground hover:bg-primary/90 shadow-md transition-all duration-200">
+              <Button type="submit" disabled={isPending} className="w-full sm:w-auto h-14 px-10 text-lg bg-primary text-primary-foreground hover:bg-primary/90 shadow-md transition-all duration-200 flex-shrink-0">
                 {isPending ? (
                   <>
                     <Loader2 className="mr-2 h-6 w-6 animate-spin" />
@@ -131,7 +131,7 @@ export default function ArchGeniusApp() {
             title="Data Flow Diagram"
             icon={BarChart}
             diagram={diagrams?.dataFlow?.diagram}
-            isLoading={isPending}
+            isLoading={isPending && !diagrams}
           />
         </TabsContent>
         <TabsContent value="user-flow" className="mt-6">
@@ -139,7 +139,7 @@ export default function ArchGeniusApp() {
             title="User Flow Diagram"
             icon={Route}
             diagram={diagrams?.userFlow?.diagram}
-            isLoading={isPending}
+            isLoading={isPending && !diagrams}
           />
         </TabsContent>
         <TabsContent value="system-architecture" className="mt-6">
@@ -147,7 +147,7 @@ export default function ArchGeniusApp() {
             title="System Architecture Diagram"
             icon={Share2}
             diagram={diagrams?.systemArchitecture?.diagram}
-            isLoading={isPending}
+            isLoading={isPending && !diagrams}
           />
         </TabsContent>
         <TabsContent value="database-schema" className="mt-6">
@@ -155,7 +155,7 @@ export default function ArchGeniusApp() {
             title="Database Schema Diagram"
             icon={Database}
             diagram={diagrams?.databaseSchema?.diagram}
-            isLoading={isPending}
+            isLoading={isPending && !diagrams}
           />
         </TabsContent>
         <TabsContent value="api-interaction" className="mt-6">
@@ -163,7 +163,7 @@ export default function ArchGeniusApp() {
             title="API Interaction Diagram"
             icon={Network}
             diagram={diagrams?.apiInteraction?.diagram}
-            isLoading={isPending}
+            isLoading={isPending && !diagrams}
           />
         </TabsContent>
       </Tabs>
