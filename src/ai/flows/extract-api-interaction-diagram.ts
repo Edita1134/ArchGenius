@@ -37,11 +37,11 @@ Do not include any other text, comments, or markdown formatting.
 Example of a valid diagram:
 graph TD
     A[Client] -->|Request| B(API Gateway)
-    B --> C{Authentication}
-    C -->|Valid| D(User Service)
+    B --> C{Auth Service}
+    C -->|Valid| D[User Service]
     C -->|Invalid| A
-    B --> E(Product Service)
-    B --> F(Order Service)
+    B --> E[Product Service]
+    B --> F[Order Service]
 `,
 });
 

@@ -47,7 +47,6 @@ erDiagram
     POSTS {
         int id PK
         string title
-        string content
         int user_id FK
     }
     COMMENTS {
