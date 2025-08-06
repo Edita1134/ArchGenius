@@ -12,7 +12,8 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const ExtractDatabaseSchemaDiagramInputSchema = z.object({
-  repoLink: z.string().describe('The link to the GitHub repository.'),
+  codebase: z.string().describe('The codebase to analyze, as a string.'),
+  summary: z.string().describe('A summary of the codebase.'),
 });
 export type ExtractDatabaseSchemaDiagramInput = z.infer<typeof ExtractDatabaseSchemaDiagramInputSchema>;
 
@@ -30,9 +31,12 @@ const prompt = ai.definePrompt({
   input: {schema: ExtractDatabaseSchemaDiagramInputSchema},
   output: {schema: ExtractDatabaseSchemaDiagramOutputSchema},
   prompt: `You are an expert database architect.
-Generate a database schema diagram with users, posts, and comments tables.
+Generate a database schema diagram based on the following codebase summary.
 The diagram must be in raw Mermaid.js format and must start with "erDiagram".
 Do not include any other text, comments, or markdown formatting.
+
+Codebase Summary:
+{{summary}}
 
 Example of a valid diagram:
 erDiagram

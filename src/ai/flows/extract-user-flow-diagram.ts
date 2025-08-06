@@ -16,6 +16,7 @@ const ExtractUserFlowDiagramInputSchema = z.object({
   codebase: z
     .string()
     .describe('The codebase to analyze, as a string.'),
+  summary: z.string().describe('A summary of the codebase.'),
 });
 export type ExtractUserFlowDiagramInput = z.infer<
   typeof ExtractUserFlowDiagramInputSchema
@@ -41,16 +42,23 @@ const prompt = ai.definePrompt({
   input: {schema: ExtractUserFlowDiagramInputSchema},
   output: {schema: ExtractUserFlowDiagramOutputSchema},
   prompt: `You are an expert software architect.
-  Generate a user flow diagram for a typical web application.
+  Generate a user flow diagram based on the following codebase summary.
   The diagram must be in raw Mermaid.js format and must start with "graph TD".
   Do not include any other text, comments, or markdown formatting.
+
+  Codebase Summary:
+  {{summary}}
 
   Example of a valid diagram:
   graph TD
       A[Start] --> B(Homepage)
-      B --> C{Logged In}
-      C --> D[Dashboard]
-      C --> E[Login]
+      B --> C{Is User Logged In?}
+      C -- Yes --> D[Dashboard]
+      C -- No --> E[Login Page]
+      E --> F(Authentication)
+      F --> D
+      D --> G[View Profile]
+      D --> H[View Settings]
   `,
 });
 

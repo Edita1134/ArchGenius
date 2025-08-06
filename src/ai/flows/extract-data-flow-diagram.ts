@@ -12,7 +12,8 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const ExtractDataFlowDiagramInputSchema = z.object({
-  repoLink: z.string().describe('The link to the GitHub repository.'),
+  codebase: z.string().describe('The codebase to analyze, as a string.'),
+  summary: z.string().describe('A summary of the codebase.'),
 });
 export type ExtractDataFlowDiagramInput = z.infer<typeof ExtractDataFlowDiagramInputSchema>;
 
@@ -30,15 +31,20 @@ const prompt = ai.definePrompt({
   input: {schema: ExtractDataFlowDiagramInputSchema},
   output: {schema: ExtractDataFlowDiagramOutputSchema},
   prompt: `You are an expert software architect.
-Generate a Data Flow Diagram for a standard web application.
+Generate a Data Flow Diagram based on the following codebase summary.
 The diagram must be in raw Mermaid.js format and must start with "graph TD".
 Do not include any other text, comments, or markdown formatting.
 
+Codebase Summary:
+{{summary}}
+
 Example of a valid diagram:
 graph TD
-    A[User] --> B(Application)
-    B --> C{API}
-    C --> D[Database]
+    A[User] --> B(Browser)
+    B --> C(API Server)
+    C --> D{Data Processing}
+    D --> E[Database]
+    C --> F[Cache]
 `,
 });
 

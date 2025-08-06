@@ -13,10 +13,8 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const ExtractSystemArchitectureDiagramInputSchema = z.object({
-  codebaseDescription: z
-    .string()
-    .describe('A description of the codebase to analyze.'),
-  relevantContext: z.string().describe('Additional context for the codebase.'),
+  codebase: z.string().describe('The codebase to analyze, as a string.'),
+  summary: z.string().describe('A summary of the codebase.'),
 });
 export type ExtractSystemArchitectureDiagramInput = z.infer<
   typeof ExtractSystemArchitectureDiagramInputSchema
@@ -44,15 +42,23 @@ const prompt = ai.definePrompt({
   input: {schema: ExtractSystemArchitectureDiagramInputSchema},
   output: {schema: ExtractSystemArchitectureDiagramOutputSchema},
   prompt: `You are a solution architect.
-  Generate a high-level system architecture diagram for a standard web application.
+  Generate a high-level system architecture diagram based on the following codebase summary.
   The diagram must be in raw Mermaid.js format and must start with "graph TD".
   Do not include any other text, comments, or markdown formatting.
 
+  Codebase Summary:
+  {{summary}}
+
   Example of a valid diagram:
   graph TD
-      A[Users] --> B(Load Balancer)
-      B --> C[Web Server]
-      C --> D(Database)
+      A[Users] --> B(Browser)
+      B --> C(Load Balancer)
+      C --> D[Web Servers]
+      D --> E(API Gateway)
+      E --> F{Microservices}
+      F --> G[Database]
+      F --> H[Cache]
+      F --> I[Message Queue]
   `,
 });
 

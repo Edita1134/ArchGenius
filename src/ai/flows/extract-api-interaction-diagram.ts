@@ -12,7 +12,8 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const ExtractApiInteractionDiagramInputSchema = z.object({
-  repoLink: z.string().describe('The link to the GitHub repository.'),
+  codebase: z.string().describe('The codebase to analyze, as a string.'),
+  summary: z.string().describe('A summary of the codebase.'),
 });
 export type ExtractApiInteractionDiagramInput = z.infer<typeof ExtractApiInteractionDiagramInputSchema>;
 
@@ -30,15 +31,21 @@ const prompt = ai.definePrompt({
   input: {schema: ExtractApiInteractionDiagramInputSchema},
   output: {schema: ExtractApiInteractionDiagramOutputSchema},
   prompt: `You are an expert software architect.
-Generate an API interaction diagram for a standard web application.
+Generate an API interaction diagram based on the following codebase summary.
 The diagram must be in raw Mermaid.js format and must start with "graph TD".
 Do not include any other text, comments, or markdown formatting.
 
+Codebase Summary:
+{{summary}}
+
 Example of a valid diagram:
 graph TD
-    A[Client] --> B(API)
-    B --> C{Auth}
-    C --> D[Database]
+    A[Client] --> B(API Gateway)
+    B --> C{Auth Service}
+    B --> D[Product Service]
+    B --> E[Order Service]
+    D --> F(Product DB)
+    E --> G(Order DB)
 `,
 });
 

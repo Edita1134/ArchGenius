@@ -25,6 +25,7 @@ import {
   type ExtractApiInteractionDiagramInput,
   type ExtractApiInteractionDiagramOutput,
 } from '@/ai/flows/extract-api-interaction-diagram';
+import { fetchRepository, summarizeCode } from '@/ai/tools/github';
 
 export interface DiagramResults {
   dataFlow: ExtractDataFlowDiagramOutput | null;
@@ -48,14 +49,14 @@ export async function analyzeRepository(repoUrl: string): Promise<DiagramResults
   }
 
   try {
-    const dataFlowInput: ExtractDataFlowDiagramInput = { repoLink: repoUrl };
-    const userFlowInput: ExtractUserFlowDiagramInput = { codebase: `Analyze the repository at: ${repoUrl}` };
-    const systemArchitectureInput: ExtractSystemArchitectureDiagramInput = {
-      codebaseDescription: `A software project located at the following GitHub repository: ${repoUrl}`,
-      relevantContext: 'The user wants to understand the architecture of this project.',
+    const codebase = await fetchRepository({ repoUrl });
+    const summary = await summarizeCode({ codebase });
+
+
+    const diagramInput = {
+      codebase,
+      summary,
     };
-    const databaseSchemaInput: ExtractDatabaseSchemaDiagramInput = { repoLink: repoUrl };
-    const apiInteractionInput: ExtractApiInteractionDiagramInput = { repoLink: repoUrl };
 
     // Run analyses in parallel
     const [
@@ -65,11 +66,11 @@ export async function analyzeRepository(repoUrl: string): Promise<DiagramResults
         databaseSchemaResult,
         apiInteractionResult
     ] = await Promise.all([
-      extractDataFlowDiagram(dataFlowInput),
-      extractUserFlowDiagram(userFlowInput),
-      extractSystemArchitectureDiagram(systemArchitectureInput),
-      extractDatabaseSchemaDiagram(databaseSchemaInput),
-      extractApiInteractionDiagram(apiInteractionInput),
+      extractDataFlowDiagram(diagramInput),
+      extractUserFlowDiagram(diagramInput),
+      extractSystemArchitectureDiagram(diagramInput),
+      extractDatabaseSchemaDiagram(diagramInput),
+      extractApiInteractionDiagram(diagramInput),
     ]);
 
     return {
