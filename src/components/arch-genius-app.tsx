@@ -64,7 +64,7 @@ export default function ArchGeniusApp() {
         </CardHeader>
         <CardContent className="p-8">
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col sm:flex-row items-start gap-4 max-w-3xl mx-auto">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col sm:flex-row items-center gap-4 max-w-3xl mx-auto">
               <FormField
                 control={form.control}
                 name="repoUrl"
