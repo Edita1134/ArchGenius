@@ -75,7 +75,7 @@ const summarizeCodeTool = ai.defineTool(
         prompt,
       });
 
-      return output! as string;
+      return output as string ?? '';
     }
 );
 
