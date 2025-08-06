@@ -13,10 +13,7 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const ExtractUserFlowDiagramInputSchema = z.object({
-  codebase: z
-    .string()
-    .describe('The codebase to analyze, as a string.'),
-  summary: z.string().describe('A summary of the codebase.'),
+  repoUrl: z.string().url().describe('The URL of the GitHub repository.'),
 });
 export type ExtractUserFlowDiagramInput = z.infer<
   typeof ExtractUserFlowDiagramInputSchema
@@ -42,12 +39,13 @@ const prompt = ai.definePrompt({
   input: {schema: ExtractUserFlowDiagramInputSchema},
   output: {schema: ExtractUserFlowDiagramOutputSchema},
   prompt: `You are an expert software architect.
-  Generate a user flow diagram based on the following codebase summary.
+  Generate a likely user flow diagram based on the following GitHub repository URL.
+  Use the repository name and your knowledge of common software patterns to infer the user flow.
   The diagram must be in raw Mermaid.js format and must start with "graph TD".
   Do not include any other text, comments, or markdown formatting.
 
-  Codebase Summary:
-  {{summary}}
+  Repository URL:
+  {{repoUrl}}
 
   Example of a valid diagram:
   graph TD

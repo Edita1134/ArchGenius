@@ -13,8 +13,7 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const ExtractSystemArchitectureDiagramInputSchema = z.object({
-  codebase: z.string().describe('The codebase to analyze, as a string.'),
-  summary: z.string().describe('A summary of the codebase.'),
+  repoUrl: z.string().url().describe('The URL of the GitHub repository.'),
 });
 export type ExtractSystemArchitectureDiagramInput = z.infer<
   typeof ExtractSystemArchitectureDiagramInputSchema
@@ -42,12 +41,13 @@ const prompt = ai.definePrompt({
   input: {schema: ExtractSystemArchitectureDiagramInputSchema},
   output: {schema: ExtractSystemArchitectureDiagramOutputSchema},
   prompt: `You are a solution architect.
-  Generate a high-level system architecture diagram based on the following codebase summary.
+  Generate a likely high-level system architecture diagram based on the following GitHub repository URL.
+  Use the repository name and your knowledge of common software patterns to infer the architecture.
   The diagram must be in raw Mermaid.js format and must start with "graph TD".
   Do not include any other text, comments, or markdown formatting.
 
-  Codebase Summary:
-  {{summary}}
+  Repository URL:
+  {{repoUrl}}
 
   Example of a valid diagram:
   graph TD

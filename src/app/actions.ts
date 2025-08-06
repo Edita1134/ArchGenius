@@ -1,31 +1,26 @@
+
 'use server';
 
 import {
   extractDataFlowDiagram,
-  type ExtractDataFlowDiagramInput,
   type ExtractDataFlowDiagramOutput,
 } from '@/ai/flows/extract-data-flow-diagram';
 import {
   extractUserFlowDiagram,
-  type ExtractUserFlowDiagramInput,
   type ExtractUserFlowDiagramOutput,
 } from '@/ai/flows/extract-user-flow-diagram';
 import {
   extractSystemArchitectureDiagram,
-  type ExtractSystemArchitectureDiagramInput,
   type ExtractSystemArchitectureDiagramOutput,
 } from '@/ai/flows/extract-system-architecture-diagram';
 import {
   extractDatabaseSchemaDiagram,
-  type ExtractDatabaseSchemaDiagramInput,
   type ExtractDatabaseSchemaDiagramOutput,
 } from '@/ai/flows/extract-database-schema-diagram';
 import {
   extractApiInteractionDiagram,
-  type ExtractApiInteractionDiagramInput,
   type ExtractApiInteractionDiagramOutput,
 } from '@/ai/flows/extract-api-interaction-diagram';
-import { fetchRepository, summarizeCode } from '@/ai/tools/github';
 
 export interface DiagramResults {
   dataFlow: ExtractDataFlowDiagramOutput | null;
@@ -49,14 +44,7 @@ export async function analyzeRepository(repoUrl: string): Promise<DiagramResults
   }
 
   try {
-    const codebase = await fetchRepository({ repoUrl });
-    const summary = await summarizeCode({ codebase });
-
-
-    const diagramInput = {
-      codebase,
-      summary,
-    };
+    const diagramInput = { repoUrl };
 
     // Run analyses in parallel
     const [
