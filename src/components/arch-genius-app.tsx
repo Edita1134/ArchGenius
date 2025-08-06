@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { Github, Loader2, BarChart, Route, Share2 } from 'lucide-react';
+import { Github, Loader2, BarChart, Route, Share2, Database, Network } from 'lucide-react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
@@ -53,17 +53,17 @@ export default function ArchGeniusApp() {
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto space-y-8">
-      <Card className="shadow-lg border-primary/20">
-        <CardHeader className="text-center">
-          <CardTitle className="text-3xl font-headline">Generate Architecture Diagrams</CardTitle>
-          <CardDescription>
+    <div className="w-full max-w-6xl mx-auto space-y-12">
+      <Card className="shadow-2xl border-primary/20 bg-card/80 backdrop-blur-sm">
+        <CardHeader className="text-center p-8">
+          <CardTitle className="text-4xl font-extrabold tracking-tight">Generate Architecture Diagrams</CardTitle>
+          <CardDescription className="text-lg text-muted-foreground pt-2">
             Enter a public GitHub repository URL to visualize its architecture with AI.
           </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="p-8 pt-0">
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col sm:flex-row items-start gap-4 max-w-2xl mx-auto">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col sm:flex-row items-start gap-4 max-w-3xl mx-auto">
               <FormField
                 control={form.control}
                 name="repoUrl"
@@ -71,24 +71,24 @@ export default function ArchGeniusApp() {
                   <FormItem className="w-full">
                     <FormLabel className="sr-only">GitHub Repository URL</FormLabel>
                     <div className="relative">
-                      <Github className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                      <Github className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                       <FormControl>
                         <Input
                           placeholder="https://github.com/user/repo"
-                          className="pl-10 h-12 text-base"
+                          className="pl-12 h-14 text-lg"
                           {...field}
                           disabled={isPending}
                         />
                       </FormControl>
                     </div>
-                    <FormMessage />
+                    <FormMessage className="pt-2"/>
                   </FormItem>
                 )}
               />
-              <Button type="submit" disabled={isPending} className="w-full sm:w-auto h-12 px-8 text-base bg-accent hover:bg-accent/90">
+              <Button type="submit" disabled={isPending} className="w-full sm:w-auto h-14 px-10 text-lg bg-primary text-primary-foreground hover:bg-primary/90 shadow-md">
                 {isPending ? (
                   <>
-                    <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                    <Loader2 className="mr-2 h-6 w-6 animate-spin" />
                     Analyzing...
                   </>
                 ) : (
@@ -101,7 +101,7 @@ export default function ArchGeniusApp() {
       </Card>
       
       <Tabs defaultValue="data-flow" className="w-full">
-        <TabsList className="grid w-full grid-cols-1 sm:grid-cols-3">
+        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-5 bg-card/80 h-auto p-2 rounded-lg">
           <TabsTrigger value="data-flow" className="py-3 text-base">
             <BarChart className="mr-2 h-5 w-5" />
             Data Flow
@@ -112,7 +112,15 @@ export default function ArchGeniusApp() {
           </TabsTrigger>
           <TabsTrigger value="system-architecture" className="py-3 text-base">
             <Share2 className="mr-2 h-5 w-5" />
-            System Architecture
+            System Arch
+          </TabsTrigger>
+          <TabsTrigger value="database-schema" className="py-3 text-base">
+            <Database className="mr-2 h-5 w-5" />
+            DB Schema
+          </TabsTrigger>
+          <TabsTrigger value="api-interaction" className="py-3 text-base">
+            <Network className="mr-2 h-5 w-5" />
+            API Interaction
           </TabsTrigger>
         </TabsList>
         <TabsContent value="data-flow" className="mt-6">
@@ -136,6 +144,22 @@ export default function ArchGeniusApp() {
                 title="System Architecture Diagram"
                 icon={Share2}
                 diagram={diagrams?.systemArchitecture?.diagram}
+                isLoading={isPending && !diagrams}
+            />
+        </TabsContent>
+        <TabsContent value="database-schema" className="mt-6">
+            <DiagramDisplay
+                title="Database Schema Diagram"
+                icon={Database}
+                diagram={diagrams?.databaseSchema?.diagram}
+                isLoading={isPending && !diagrams}
+            />
+        </TabsContent>
+        <TabsContent value="api-interaction" className="mt-6">
+            <DiagramDisplay
+                title="API Interaction Diagram"
+                icon={Network}
+                diagram={diagrams?.apiInteraction?.diagram}
                 isLoading={isPending && !diagrams}
             />
         </TabsContent>
