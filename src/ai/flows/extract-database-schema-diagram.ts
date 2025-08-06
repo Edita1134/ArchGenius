@@ -1,4 +1,4 @@
-// This file is machine-generated - edit with caution!
+
 'use server';
 /**
  * @fileOverview Database schema diagram extraction AI agent.
@@ -17,7 +17,7 @@ const ExtractDatabaseSchemaDiagramInputSchema = z.object({
 export type ExtractDatabaseSchemaDiagramInput = z.infer<typeof ExtractDatabaseSchemaDiagramInputSchema>;
 
 const ExtractDatabaseSchemaDiagramOutputSchema = z.object({
-  diagram: z.string().describe('The database schema diagram in text format.'),
+  diagram: z.string().describe('The database schema diagram in raw Mermaid.js format.'),
 });
 export type ExtractDatabaseSchemaDiagramOutput = z.infer<typeof ExtractDatabaseSchemaDiagramOutputSchema>;
 
@@ -33,7 +33,7 @@ const prompt = ai.definePrompt({
 
 You will analyze the code in the provided GitHub repository and extract the database schema.
 
-Generate a diagram representing the database tables, columns, and relationships.
+Generate a diagram representing the database tables, columns, and relationships. The diagram should be in raw Mermaid.js format, without any markdown formatting.
 
 Repository Link: {{{repoLink}}}`,
 });

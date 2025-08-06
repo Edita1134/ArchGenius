@@ -1,4 +1,4 @@
-// This file is machine-generated - edit with caution!
+
 'use server';
 /**
  * @fileOverview API interaction diagram extraction AI agent.
@@ -17,7 +17,7 @@ const ExtractApiInteractionDiagramInputSchema = z.object({
 export type ExtractApiInteractionDiagramInput = z.infer<typeof ExtractApiInteractionDiagramInputSchema>;
 
 const ExtractApiInteractionDiagramOutputSchema = z.object({
-  diagram: z.string().describe('The API interaction diagram in text format.'),
+  diagram: z.string().describe('The API interaction diagram in raw Mermaid.js format.'),
 });
 export type ExtractApiInteractionDiagramOutput = z.infer<typeof ExtractApiInteractionDiagramOutputSchema>;
 
@@ -33,7 +33,7 @@ const prompt = ai.definePrompt({
 
 You will analyze the code in the provided GitHub repository and extract the API interactions.
 
-Generate a diagram representing the API endpoints, the data exchanged, and the services involved.
+Generate a diagram representing the API endpoints, the data exchanged, and the services involved. The diagram should be in raw Mermaid.js format, without any markdown formatting.
 
 Repository Link: {{{repoLink}}}`,
 });

@@ -25,7 +25,7 @@ const ExtractSystemArchitectureDiagramOutputSchema = z.object({
   diagram: z
     .string()
     .describe(
-      'A high-level system architecture diagram in text format, suitable for displaying in a UI.'
+      'A high-level system architecture diagram in raw Mermaid.js format.'
     ),
 });
 export type ExtractSystemArchitectureDiagramOutput = z.infer<
@@ -49,10 +49,10 @@ const prompt = ai.definePrompt({
 
   Based on this information, generate a high-level system architecture diagram that clearly outlines the main components, their interactions, and the overall structure of the system.
   The diagram should be easy to understand and suitable for presentation to stakeholders.
-  The diagram should be returned in a format that is easily displayable in a UI, such as a textual representation or a simple graph format.
+  The diagram should be returned in raw Mermaid.js format, without any markdown formatting.
   Consider architectural patterns, key technologies, and deployment considerations when creating the diagram.
 
-  Diagram:`, // Ensure that the prompt is closed properly.
+  Diagram:`,
 });
 
 const extractSystemArchitectureDiagramFlow = ai.defineFlow(
