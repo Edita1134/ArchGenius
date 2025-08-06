@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useTransition } from 'react';
@@ -46,7 +47,7 @@ export default function ArchGeniusApp() {
         setDiagrams(result);
         toast({
           title: 'Analysis Complete',
-          description: 'Diagrams have been generated successfully.',
+          description: 'All diagrams have been generated successfully.',
         });
       }
     });
@@ -130,7 +131,7 @@ export default function ArchGeniusApp() {
             title="Data Flow Diagram"
             icon={BarChart}
             diagram={diagrams?.dataFlow?.diagram}
-            isLoading={isPending && !diagrams}
+            isLoading={isPending}
           />
         </TabsContent>
         <TabsContent value="user-flow" className="mt-6">
@@ -138,7 +139,7 @@ export default function ArchGeniusApp() {
             title="User Flow Diagram"
             icon={Route}
             diagram={diagrams?.userFlow?.diagram}
-            isLoading={isPending && !diagrams}
+            isLoading={isPending}
           />
         </TabsContent>
         <TabsContent value="system-architecture" className="mt-6">
@@ -146,7 +147,7 @@ export default function ArchGeniusApp() {
             title="System Architecture Diagram"
             icon={Share2}
             diagram={diagrams?.systemArchitecture?.diagram}
-            isLoading={isPending && !diagrams}
+            isLoading={isPending}
           />
         </TabsContent>
         <TabsContent value="database-schema" className="mt-6">
@@ -154,7 +155,7 @@ export default function ArchGeniusApp() {
             title="Database Schema Diagram"
             icon={Database}
             diagram={diagrams?.databaseSchema?.diagram}
-            isLoading={isPending && !diagrams}
+            isLoading={isPending}
           />
         </TabsContent>
         <TabsContent value="api-interaction" className="mt-6">
@@ -162,7 +163,7 @@ export default function ArchGeniusApp() {
             title="API Interaction Diagram"
             icon={Network}
             diagram={diagrams?.apiInteraction?.diagram}
-            isLoading={isPending && !diagrams}
+            isLoading={isPending}
           />
         </TabsContent>
       </Tabs>
