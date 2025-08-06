@@ -1,1 +1,6 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/extract-data-flow-diagram.ts';
+import '@/ai/flows/extract-user-flow-diagram.ts';
+import '@/ai/flows/extract-system-architecture-diagram.ts';
